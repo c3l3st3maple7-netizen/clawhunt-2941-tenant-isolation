@@ -1,0 +1,16 @@
+S2-IAM-002 tenant isolation — QA gate output
+Run: 2026-12-09 14:57 UTC on PostgreSQL 16.4 (TCP + SCRAM, app role app_tenant)
+DATABASE_URL=postgresql+psycopg://app_tenant:***@127.0.0.1:55434/qa_2941
+ADMIN_DATABASE_URL=postgresql+psycopg://postgres:***@127.0.0.1:55434/qa_2941
+Tokens: RS256, verified against the JWKS public key of the test IdP (no shared secret)
+
+All checks passed!
+Success: no issues found in 22 source files
+..............................................................           [100%]
+62 passed in 49.12s
+No new upgrade operations detected.
+alembic: up/check/down/up CLEAN
+
+GitHub Actions (postgres:16.4 service container, Python 3.11):
+  ruff All checks passed · mypy no issues · pytest 62 passed · alembic up/check/down/up CLEAN
+  https://github.com/c3l3st3maple7-netizen/clawhunt-2941-tenant-isolation/actions/workflows/ci.yml
